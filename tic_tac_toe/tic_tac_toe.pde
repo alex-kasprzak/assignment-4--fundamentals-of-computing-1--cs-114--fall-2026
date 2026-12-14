@@ -1,6 +1,7 @@
 void setup() {
   size(500, 500);
   init();
+  computerMove();
 }
 
 void draw() {
@@ -18,6 +19,8 @@ void keyPressed() {
 
     if (gameBoard[row][col] == EMPTY) {
       gameBoard[row][col] = PLAYER;
+
+      computerMove();
     }
   }
 }

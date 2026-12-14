@@ -22,3 +22,29 @@ void drawMarks() {
         }
     }
 }
+
+void computerMove() {
+    int[] availableMoves = new int[9];
+    int availableCount = 0;
+
+    for (int row = 0; row < 3; row++) {
+        for (int col = 0; col < 3; col++) {
+            if (gameBoard[row][col] == EMPTY) {
+                availableMoves[availableCount] = row * 3 + col;
+                availableCount++;
+            }
+        }
+    }
+
+    if (availableCount == 0) {
+        return;
+    }
+
+    int randomIndex = (int) random(availableCount);
+    int move = availableMoves[randomIndex];
+
+    int row = move / 3;
+    int col = move % 3;
+
+    gameBoard[row][col] = COMPUTER;
+}
