@@ -1,5 +1,8 @@
 char[][] gameBoard = new char[3][3];
 
+boolean gameOver = false;
+int numberOfMoves = 0;
+
 void init() {
     gameBoard = new char[BOARD_DIMENSION][BOARD_DIMENSION];
 
@@ -82,4 +85,97 @@ boolean isDraw() {
         }
     }
     return true;
+}
+
+
+void handlePlayerInput(char pressedKey) {
+
+  char command = Character.toLowerCase(pressedKey);
+
+  if (command == 'r') {
+    restartGame();
+    return;
+  }
+
+  if (command == 'h') {
+    printControls();
+    return;
+  }
+
+  if (gameOver) {
+    println("the game has ended press R to restart game");
+    return;
+  }
+
+  if (pressedKey < '0' || pressedKey > '8') {
+    println("press 0-8 to play, H for help, or R to restart.");
+    return;
+  }
+
+  int square = pressedKey - '0';
+
+  int row = square / 3;
+  int col = square % 3;
+
+  if (gameBoard[row][col] != EMPTY) {
+    println("that square is taken");
+    return;
+  }
+
+  gameBoard[row][col] = PLAYER;
+  numberOfMoves++;
+
+  println("you played O in square " + square);
+
+  if (checkWin(PLAYER)) {
+    gameOver = true;
+    println("You win!");
+    return;
+  }
+
+  if (isDraw()) {
+    gameOver = true;
+    println("no one wins");
+    return;
+  }
+
+  computerMove();
+
+  if (checkWin(COMPUTER)) {
+    gameOver = true;
+    println("computer wins!");
+    return;
+  }
+
+  if (isDraw()) {
+    gameOver = true;
+    println("no one wins");
+    return;
+  }
+
+}
+
+void restartGame() {
+
+  gameBoard = new char[3][3];
+
+  for (int row = 0; row < 3; row++) {
+    for (int col = 0; col < 3; col++) {
+      gameBoard[row][col] = EMPTY;
+    }
+  }
+
+  gameOver = false;
+  numberOfMoves = 0;
+
+  println("game restarted");
+
+  computerMove();
+}
+
+void printControls() {
+  println("TIC TAC TOE CONTROLS");
+  println("0-8: mark a square");
+  println("R: restart game");
+  println("H: help (print controls)");
 }
