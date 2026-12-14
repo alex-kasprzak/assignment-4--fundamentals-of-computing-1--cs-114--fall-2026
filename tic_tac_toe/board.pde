@@ -48,3 +48,38 @@ void computerMove() {
 
     gameBoard[row][col] = COMPUTER;
 }
+
+boolean checkWin(char move) {
+    for (int row = 0; row < 3; row++) {
+        if (gameBoard[row][0] == move && gameBoard[row][1] == move && gameBoard[row][2] == move) {
+            return true;
+        }
+    }
+
+    for (int col = 0; col < 3; col++) {
+        if (gameBoard[0][col] == move && gameBoard[1][col] == move && gameBoard[2][col] == move) {
+            return true;
+        }
+    }
+
+    if (gameBoard[0][0] == move && gameBoard[1][1] == move && gameBoard[2][2] == move) {
+        return true;
+    }
+
+    if (gameBoard[0][2] == move && gameBoard[1][1] == move && gameBoard[2][0] == move) {
+        return true;
+    }
+
+    return false;
+}
+
+boolean isDraw() {
+    for (int row = 0; row < 3; row++) {
+        for (int col = 0; col < 3; col++) {
+            if (gameBoard[row][col] == EMPTY) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
